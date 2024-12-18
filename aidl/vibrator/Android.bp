@@ -5,7 +5,7 @@
 
 cc_binary {
     name: "android.hardware.vibrator-service.mediatek",
-    vintf_fragments: ["android.hardware.vibrator.mediatek.xml"],
+    vintf_fragment_modules: ["android.hardware.vibrator.mediatek.vintf"],
     init_rc: ["vibrator-mediatek.rc"],
     vendor: true,
     relative_install_path: "hw",
@@ -23,4 +23,10 @@ cc_binary {
         "libbinder_ndk",
         "android.hardware.vibrator-V2-ndk",
     ],
+}
+
+vintf_fragment {
+    name: "android.hardware.vibrator.mediatek.vintf",
+    src: "android.hardware.vibrator.mediatek.xml",
+    vendor: true,
 }

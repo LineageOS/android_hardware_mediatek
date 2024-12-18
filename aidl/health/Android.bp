@@ -11,7 +11,7 @@ cc_defaults {
         "libhealth_aidl_charger_defaults",
     ],
     relative_install_path: "hw",
-    vintf_fragments: ["android.hardware.health-service.mediatek.xml"],
+    vintf_fragment_modules: ["android.hardware.health-service.mediatek.vintf"],
     srcs: [
         "Health.cpp",
     ],
@@ -34,4 +34,10 @@ cc_binary {
     recovery: true,
     init_rc: ["android.hardware.health-service.mediatek-recovery.rc"],
     overrides: ["charger.recovery"],
+}
+
+vintf_fragment {
+    name: "android.hardware.health-service.mediatek.vintf",
+    src: "android.hardware.health-service.mediatek.xml",
+    vendor: true,
 }

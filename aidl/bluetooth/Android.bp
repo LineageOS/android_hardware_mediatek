@@ -40,7 +40,7 @@ cc_binary {
     name: "android.hardware.bluetooth-service.mediatek",
     relative_install_path: "hw",
     init_rc: ["bluetooth-service-mediatek.rc"],
-    vintf_fragments: [":manifest_android.hardware.bluetooth-service.mediatek.xml"],
+    vintf_fragment_modules: ["android.hardware.bluetooth-service.mediatek.vintf"],
     vendor: true,
     defaults: ["android.hardware.bluetooth-service-build-defaults.mediatek"],
     srcs: [
@@ -59,7 +59,8 @@ cc_binary {
     ],
 }
 
-filegroup {
-    name: "manifest_android.hardware.bluetooth-service.mediatek.xml",
-    srcs: ["bluetooth-service-mediatek.xml"],
+vintf_fragment {
+    name: "android.hardware.bluetooth-service.mediatek.vintf",
+    src: "bluetooth-service-mediatek.xml",
+    vendor: true,
 }

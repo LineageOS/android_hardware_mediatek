@@ -8,7 +8,7 @@ cc_binary {
     name: "android.hardware.memtrack-service.mediatek",
     relative_install_path: "hw",
     init_rc: ["memtrack-mediatek.rc"],
-    vintf_fragments: ["memtrack-mediatek.xml"],
+    vintf_fragment_modules: ["android.hardware.memtrack-service.mediatek.vintf"],
     vendor: true,
     shared_libs: [
         "android.hardware.memtrack-V1-ndk",
@@ -23,4 +23,10 @@ cc_binary {
         "MemtrackDeviceMali.cpp",
         "main.cpp",
     ],
+}
+
+vintf_fragment {
+    name: "android.hardware.memtrack-service.mediatek.vintf",
+    src: "memtrack-mediatek.xml",
+    vendor: true,
 }
