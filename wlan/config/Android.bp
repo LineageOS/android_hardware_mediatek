@@ -6,7 +6,7 @@
 prebuilt_etc {
     name: "wpa_supplicant.conf",
     src: "wpa_supplicant.conf",
-    sub_dir: "wifi",
+    relative_install_path: "wifi",
     vendor: true,
     licenses: [
         "external_wpa_supplicant_8_license",

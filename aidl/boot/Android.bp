@@ -11,8 +11,8 @@ package {
 
 cc_defaults {
     name: "android.hardware.boot-service_mediatek_common",
-    relative_install_path: "hw",
     defaults: ["libboot_control_defaults"],
+    relative_install_path: "hw",
     srcs: [
         "main.cpp",
         "BootControl.cpp",

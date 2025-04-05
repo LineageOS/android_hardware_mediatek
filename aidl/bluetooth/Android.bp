@@ -25,9 +25,9 @@ cc_defaults {
 
 cc_library_static {
     name: "libbluetoothhcihalimplmediatek",
-    vendor_available: true,
-    host_supported: true,
     defaults: ["android.hardware.bluetooth-service-build-defaults.mediatek"],
+    host_supported: true,
+    vendor_available: true,
     srcs: [
         "BluetoothHci.cpp",
         "vendor_interface.cc",
@@ -38,11 +38,11 @@ cc_library_static {
 
 cc_binary {
     name: "android.hardware.bluetooth-service.mediatek",
+    defaults: ["android.hardware.bluetooth-service-build-defaults.mediatek"],
     relative_install_path: "hw",
     init_rc: ["bluetooth-service-mediatek.rc"],
     vintf_fragment_modules: ["android.hardware.bluetooth-service.mediatek.vintf"],
     vendor: true,
-    defaults: ["android.hardware.bluetooth-service-build-defaults.mediatek"],
     srcs: [
         "service.cpp",
     ],

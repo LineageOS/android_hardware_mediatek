@@ -32,14 +32,13 @@ android_hardware_audio_config_mediatek_default {
 
 cc_binary {
     name: "android.hardware.audio.service.mediatek",
+    defaults: [
+        "android_hardware_audio_config_mediatek_defaults",
+    ],
 
     init_rc: ["android.hardware.audio.service.mediatek.rc"],
     relative_install_path: "hw",
     vendor: true,
-
-    defaults: [
-        "android_hardware_audio_config_mediatek_defaults",
-    ],
 
     srcs: ["service.cpp"],
 

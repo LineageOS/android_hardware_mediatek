@@ -1,7 +1,7 @@
 cc_library_shared {
     name: "android.hardware.bluetooth.audio-impl-mediatek-hidl",
-    vendor: true,
     defaults: ["latest_android_hardware_bluetooth_audio_ndk_shared"],
+    vendor: true,
     srcs: [
         "HidlToAidlMiddleware.cpp",
         "MTKBluetoothAudioProvider.cpp",

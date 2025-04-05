@@ -14,13 +14,13 @@
 
 aidl_interface {
     name: "vendor.mediatek.hardware.bluetooth.audio",
+    defaults: [
+        "latest_android_hardware_audio_common_import_interface",
+    ],
     vendor_available: true,
     srcs: ["vendor/mediatek/hardware/bluetooth/audio/*.aidl"],
     stability: "vintf",
     owner: "mediatek",
-    defaults: [
-        "latest_android_hardware_audio_common_import_interface",
-    ],
     imports: [
         "android.hardware.common-V2",
         "android.hardware.common.fmq-V1",
