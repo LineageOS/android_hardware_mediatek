@@ -1,0 +1,7 @@
+service vendor.wmt_loader /vendor/bin/wmt_loader
+    class early_hal
+    user system
+    group system
+
+on property:vendor.connsys.driver.ready=yes
+    write /proc/driver/wmt_user_proc "0x1 ${persist.vendor.connsys.coredump.mode:-0}"
