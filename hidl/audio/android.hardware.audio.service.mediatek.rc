@@ -1,3 +1,8 @@
+on post-fs-data
+    # Create Audio HAL data directory
+    mkdir /data/vendor/audiohal 0771 system audio
+    mkdir /data/vendor/audiohal/audio_param 0771 system audio
+
 service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service.mediatek
     class hal
     user audioserver
