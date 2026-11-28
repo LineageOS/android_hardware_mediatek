@@ -17,9 +17,11 @@ PRODUCT_PACKAGES += \
 
 ifeq ($(ENABLE_VENDOR_RIL_SERVICE), true)
 PRODUCT_PACKAGES += \
-    MssiCarrierConfigOverlay \
     MssiFrameworkTelephonyOverlay \
     MssiTelephonyOverlay
+
+PRODUCT_PACKAGES_ENG += \
+    MssiCarrierConfigOverlay
 
 ifeq (,$(filter $(TARGET_BOARD_PLATFORM),$(MTK_NON_5G_PLATFORMS)))
 PRODUCT_PACKAGES += \
