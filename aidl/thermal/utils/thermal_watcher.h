@@ -16,6 +16,7 @@
 
 #include <chrono>
 #include <condition_variable>
+#include <cstdint>
 #include <future>
 #include <list>
 #include <mutex>
@@ -96,6 +97,7 @@ class ThermalWatcher : public ::android::Thread {
     boot_clock::time_point last_update_time_;
     // For thermal genl socket object.
     struct nl_sock *sk_thermal;
+    std::unordered_map<uint32_t, uint32_t> last_cdev_state_;
 };
 
 }  // namespace implementation

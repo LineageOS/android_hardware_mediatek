@@ -236,13 +236,19 @@ static bool socketAddMembership(struct nl_sock *sock, const char *group) {
     return true;
 }
 
+struct GenlEventContext {
+    int tz_id = -1;
+    float tz_temp = NAN;
+    std::unordered_map<uint32_t, uint32_t> *last_cdev_state = nullptr;
+};
+
 static int handleEvent(struct nl_msg *n, void *arg) {
     struct nlmsghdr *nlh = nlmsg_hdr(n);
     struct genlmsghdr *glh = genlmsg_hdr(nlh);
     struct nlattr *attrs[THERMAL_GENL_ATTR_MAX + 1];
-    std::pair<int, float> *tz_info = reinterpret_cast<std::pair<int, float> *>(arg);
-    int &tz_id = tz_info->first;
-    float &tz_temp = tz_info->second;
+    GenlEventContext *ctx = reinterpret_cast<GenlEventContext *>(arg);
+    int &tz_id = ctx->tz_id;
+    float &tz_temp = ctx->tz_temp;
     std::string out;
 
     genlmsg_parse(nlh, 0, attrs, THERMAL_GENL_ATTR_MAX, NULL);
@@ -304,17 +310,40 @@ static int handleEvent(struct nl_msg *n, void *arg) {
             log32Attribute(attrs, THERMAL_GENL_ATTR_TZ_TRIP_ID, out);
             break;
         case THERMAL_GENL_EVENT_CDEV_STATE_UPDATE:
+            if (ctx->last_cdev_state && attrs[THERMAL_GENL_ATTR_CDEV_ID] &&
+                attrs[THERMAL_GENL_ATTR_CDEV_CUR_STATE]) {
+                uint32_t cdev_id = nla_get_u32(attrs[THERMAL_GENL_ATTR_CDEV_ID]);
+                uint32_t cur_state = nla_get_u32(attrs[THERMAL_GENL_ATTR_CDEV_CUR_STATE]);
+                auto [it, inserted] = ctx->last_cdev_state->emplace(cdev_id, cur_state);
+                if (!inserted && it->second == cur_state) {
+                    if (WOULD_LOG(VERBOSE)) {
+                        out = "THERMAL_GENL_EVENT_CDEV_STATE_UPDATE:";
+                        log32AttributeList(
+                                attrs, {THERMAL_GENL_ATTR_CDEV_ID, THERMAL_GENL_ATTR_CDEV_CUR_STATE},
+                                out);
+                        LOG(VERBOSE) << out;
+                    }
+                    return 0;
+                }
+                it->second = cur_state;
+            }
             out = "THERMAL_GENL_EVENT_CDEV_STATE_UPDATE:";
             log32AttributeList(attrs, {THERMAL_GENL_ATTR_CDEV_ID, THERMAL_GENL_ATTR_CDEV_CUR_STATE},
                                out);
             break;
         case THERMAL_GENL_EVENT_CDEV_ADD:
+            if (ctx->last_cdev_state && attrs[THERMAL_GENL_ATTR_CDEV_ID]) {
+                ctx->last_cdev_state->erase(nla_get_u32(attrs[THERMAL_GENL_ATTR_CDEV_ID]));
+            }
             out = "THERMAL_GENL_EVENT_CDEV_ADD";
             log32Attribute(attrs, THERMAL_GENL_ATTR_CDEV_ID, out);
             logStringAttribute(attrs, THERMAL_GENL_ATTR_CDEV_NAME, out);
             log32Attribute(attrs, THERMAL_GENL_ATTR_CDEV_MAX_STATE, out);
             break;
         case THERMAL_GENL_EVENT_CDEV_DELETE:
+            if (ctx->last_cdev_state && attrs[THERMAL_GENL_ATTR_CDEV_ID]) {
+                ctx->last_cdev_state->erase(nla_get_u32(attrs[THERMAL_GENL_ATTR_CDEV_ID]));
+            }
             out = "THERMAL_GENL_EVENT_CDEV_DELETE";
             log32Attribute(attrs, THERMAL_GENL_ATTR_CDEV_ID, out);
             break;
@@ -461,7 +490,7 @@ void ThermalWatcher::parseUevent(std::unordered_map<std::string, float> *sensor_
 // instead of just add the sensors to the list.
 void ThermalWatcher::parseGenlink(std::unordered_map<std::string, float> *sensor_map) {
     int err = 0, done = 0;
-    std::pair<int, float> tz_info(-1, NAN);
+    GenlEventContext ctx{-1, NAN, &last_cdev_state_};
 
     std::unique_ptr<nl_cb, decltype(&nl_cb_put)> cb(nl_cb_alloc(NL_CB_DEFAULT), nl_cb_put);
 
@@ -469,19 +498,19 @@ void ThermalWatcher::parseGenlink(std::unordered_map<std::string, float> *sensor
     nl_cb_set(cb.get(), NL_CB_FINISH, NL_CB_CUSTOM, nlFinishHandle, &done);
     nl_cb_set(cb.get(), NL_CB_ACK, NL_CB_CUSTOM, nlAckHandle, &done);
     nl_cb_set(cb.get(), NL_CB_SEQ_CHECK, NL_CB_CUSTOM, nlSeqCheckHandle, &done);
-    nl_cb_set(cb.get(), NL_CB_VALID, NL_CB_CUSTOM, handleEvent, &tz_info);
+    nl_cb_set(cb.get(), NL_CB_VALID, NL_CB_CUSTOM, handleEvent, &ctx);
 
     while (!done && !err) {
         nl_recvmsgs(sk_thermal, cb.get());
 
-        if (tz_info.first < 0) {
+        if (ctx.tz_id < 0) {
             break;
         }
 
         std::string name;
-        if (getThermalZoneTypeById(tz_info.first, &name) &&
+        if (getThermalZoneTypeById(ctx.tz_id, &name) &&
             monitored_sensors_.find(name) != monitored_sensors_.end()) {
-            sensor_map->insert({name, tz_info.second});
+            sensor_map->insert({name, ctx.tz_temp});
         }
     }
 }
