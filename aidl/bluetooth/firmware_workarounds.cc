@@ -11,12 +11,26 @@
 
 namespace aidl::android::hardware::bluetooth::impl {
 
+using ::android::hardware::bluetooth::hci::kCommandHeaderSize;
 using ::android::hardware::bluetooth::hci::kEventHeaderSize;
 using ::android::hardware::bluetooth::hci::kEventLengthOffset;
 
 FirmwareWorkarounds::FirmwareWorkarounds()
     : erroneous_data_reporting_(
-              property_get_bool(kErroneousDataReportingWorkaroundProperty, false)) {}
+              property_get_bool(kErroneousDataReportingWorkaroundProperty, false)),
+      sniff_subrating_(property_get_bool(kSniffSubratingWorkaroundProperty, false)) {}
+
+void FirmwareWorkarounds::OnCommand(const uint8_t* data, size_t length) {
+    if (!sniff_subrating_ || length < kCommandHeaderSize + 2) {
+        return;
+    }
+
+    uint16_t opcode = data[0] | (data[1] << 8);
+    if (opcode == kSniffSubrating) {
+        sniff_subrating_handle_ = (data[kCommandHeaderSize] | (data[kCommandHeaderSize + 1] << 8)) &
+                                  kConnectionHandleMask;
+    }
+}
 
 std::optional<std::vector<uint8_t>> FirmwareWorkarounds::RewriteEvent(
         const std::vector<uint8_t>& event) const {
@@ -44,6 +58,10 @@ std::vector<uint8_t> FirmwareWorkarounds::ReturnParameters(uint16_t opcode, uint
     }
     if (erroneous_data_reporting_ && opcode == kWriteDefaultErroneousDataReporting) {
         return {status};
+    }
+    if (sniff_subrating_ && opcode == kSniffSubrating) {
+        uint16_t handle = sniff_subrating_handle_;
+        return {status, static_cast<uint8_t>(handle), static_cast<uint8_t>(handle >> 8)};
     }
     return {};
 }
