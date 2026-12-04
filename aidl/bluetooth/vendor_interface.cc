@@ -295,6 +295,10 @@ void VendorInterface::Close() {
 }
 
 size_t VendorInterface::Send(PacketType type, const uint8_t* data, size_t length) {
+    if (type == PacketType::COMMAND) {
+        firmware_workarounds_.OnCommand(data, length);
+    }
+
     std::unique_lock<std::mutex> lock(wakeup_mutex_);
     recent_activity_flag = true;
 
