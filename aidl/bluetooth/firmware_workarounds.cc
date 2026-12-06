@@ -18,7 +18,9 @@ using ::android::hardware::bluetooth::hci::kEventLengthOffset;
 FirmwareWorkarounds::FirmwareWorkarounds()
     : erroneous_data_reporting_(
               property_get_bool(kErroneousDataReportingWorkaroundProperty, false)),
-      sniff_subrating_(property_get_bool(kSniffSubratingWorkaroundProperty, false)) {}
+      sniff_subrating_(property_get_bool(kSniffSubratingWorkaroundProperty, false)),
+      le_extended_advertising_(property_get_bool(kLeExtendedAdvertisingWorkaroundProperty, false)) {
+}
 
 void FirmwareWorkarounds::OnCommand(const uint8_t* data, size_t length) {
     if (!sniff_subrating_ || length < kCommandHeaderSize + 2) {
@@ -34,6 +36,9 @@ void FirmwareWorkarounds::OnCommand(const uint8_t* data, size_t length) {
 
 std::optional<std::vector<uint8_t>> FirmwareWorkarounds::RewriteEvent(
         const std::vector<uint8_t>& event) const {
+    if (!event.empty() && event[0] == kCommandCompleteEvent) {
+        return RewriteCommandComplete(event);
+    }
     if (event.size() < kEventHeaderSize + 4 || event[0] != kCommandStatusEvent) {
         return std::nullopt;
     }
@@ -49,6 +54,23 @@ std::optional<std::vector<uint8_t>> FirmwareWorkarounds::RewriteEvent(
                                      event[kEventHeaderSize + 2], event[kEventHeaderSize + 3]};
     complete.insert(complete.end(), parameters.begin(), parameters.end());
     complete[kEventLengthOffset] = complete.size() - kEventHeaderSize;
+    return complete;
+}
+
+std::optional<std::vector<uint8_t>> FirmwareWorkarounds::RewriteCommandComplete(
+        const std::vector<uint8_t>& event) const {
+    size_t features = kEventHeaderSize + 4;
+    if (!le_extended_advertising_ || event.size() < features + kLeFeaturesLength) {
+        return std::nullopt;
+    }
+
+    uint16_t opcode = event[kEventHeaderSize + 1] | (event[kEventHeaderSize + 2] << 8);
+    if (opcode != kLeReadLocalSupportedFeatures) {
+        return std::nullopt;
+    }
+
+    std::vector<uint8_t> complete = event;
+    complete[features + 1] &= ~kLeExtendedAndPeriodicAdvertising;
     return complete;
 }
 
