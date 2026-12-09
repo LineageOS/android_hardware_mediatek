@@ -50,6 +50,24 @@
       "message": "Works fine for me on MT8183, gen3.",
       "revId": "73b59323ff3f26af68d2adfac12cb4424857b6a1",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d47447_833505cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-09T11:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072de285_e7516a14",
+      "revId": "73b59323ff3f26af68d2adfac12cb4424857b6a1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
