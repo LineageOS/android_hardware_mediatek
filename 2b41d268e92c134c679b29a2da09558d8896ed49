@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd9c0fd_6a1adf52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-09T13:38:15Z",
+      "side": 1,
+      "message": "Was left out during the hidl audio chain, and MediaTek do this as well on their android.hardware.audio.service.mediatek.rc",
+      "revId": "2b41d268e92c134c679b29a2da09558d8896ed49",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
