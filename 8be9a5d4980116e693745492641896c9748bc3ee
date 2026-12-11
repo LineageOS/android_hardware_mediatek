@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e394b249_14158053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-11T20:22:04Z",
+      "side": 1,
+      "message": "Please tidy up the commit description and add the `Assisted-by: LLM` tag in accordance with the charter guidelines.\n\nUse the previous firmware workaround commits as a reference.",
+      "revId": "8be9a5d4980116e693745492641896c9748bc3ee",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
