@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33e176c_6d03d4f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-11T19:00:58Z",
+      "side": 1,
+      "message": "A bit curious which sensors are affected by this for you, I don\u0027t see it failing on my devices",
+      "revId": "7d59c43a72628bd1d9015717154b4c273565a37c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
