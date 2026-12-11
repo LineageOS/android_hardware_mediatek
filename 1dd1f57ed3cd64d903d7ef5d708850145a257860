@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9adebe6_48243245",
+        "filename": "aidl/bluetooth/firmware_workarounds.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-11T21:23:10Z",
+      "side": 1,
+      "message": "Drop the log tag too.",
+      "revId": "1dd1f57ed3cd64d903d7ef5d708850145a257860",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
