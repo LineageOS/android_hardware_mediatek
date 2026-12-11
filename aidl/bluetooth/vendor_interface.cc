@@ -361,6 +361,8 @@ void VendorInterface::HandleIncomingEvent(const std::vector<uint8_t>& hci_packet
         tINT_CMD_CBACK saved_cb = internal_command.cb;
         internal_command.cb = nullptr;
         saved_cb(bt_hdr);
+    } else if (firmware_workarounds_.ShouldDropEvent(hci_packet)) {
+        return;
     } else if (auto event = firmware_workarounds_.RewriteEvent(hci_packet)) {
         event_cb_(*event);
     } else {
