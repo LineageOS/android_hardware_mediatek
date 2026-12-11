@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af3f924_f8d5b7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-11T22:22:03Z",
+      "side": 1,
+      "message": "Code looks good to me now. One final thing I\u0027d change in the commit message is to drop the issue reference (as it points to an unsupported third-party issue tracker) and generate a valid Change-Id, as the current one looks a bit weird.\n\nAre you using https://review.lineageos.org/tools/hooks/commit-msg? If not, consider doing so.",
+      "revId": "e877f7540d597c759ab12f8e053cb34f83094939",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
