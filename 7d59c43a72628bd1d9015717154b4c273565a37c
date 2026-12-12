@@ -16,6 +16,23 @@
       "message": "A bit curious which sensors are affected by this for you, I don\u0027t see it failing on my devices",
       "revId": "7d59c43a72628bd1d9015717154b4c273565a37c",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6454c917_10a58c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-12T12:28:01Z",
+      "side": 1,
+      "message": "We\u0027re actively merging upstream changes into the MTK fork of the thermal HAL, so I feel like it\u0027d be better to submit this directly to AOSP instead, since it doesn\u0027t seem to be MTK-specific after all?\n\nOtherwise, we might run into conflicts when merging changes from upstream. We already had to exclude the thermal AIDL directory from clang-format for that very reason.",
+      "revId": "7d59c43a72628bd1d9015717154b4c273565a37c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
