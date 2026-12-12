@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800f10cf_5d8909e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-12T16:50:29Z",
+      "side": 1,
+      "message": "Works fine on MT8168 (4.14, soc1_0, gen4m).",
+      "revId": "ff0938e2f4a07cb29cde47d7637b19962d9e0edb",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
