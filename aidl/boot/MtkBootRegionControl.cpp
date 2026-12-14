@@ -9,12 +9,15 @@
 #include "MtkBootRegionControl.h"
 #include "emmc-bootpart.h"
 #include "ufs-bsg.h"
+#include "ufs-ioctl.h"
 
 namespace aidl::android::hardware::boot {
 
 MtkBootRegionControl::MtkBootRegionControl() {
     if (access(UFS_BSG0_DEV, F_OK) == 0)
         mSetBootPartCb = ufs_set_boot_part;
+    else if (access(UFS_SDC_DEV, F_OK) == 0)
+        mSetBootPartCb = ufs_ioctl_set_boot_part;
     else if (access(MMCBLK0_DEV, F_OK) == 0)
         mSetBootPartCb = emmc_set_boot_part;
     else {

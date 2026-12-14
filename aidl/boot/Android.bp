@@ -19,6 +19,7 @@ cc_defaults {
         "MtkBootRegionControl.cpp",
         "emmc-bootpart.cpp",
         "ufs-bsg.cpp",
+        "ufs-ioctl.cpp",
     ],
 }
 
