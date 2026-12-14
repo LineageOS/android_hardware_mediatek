@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c9270b_796ff6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 39005
+      },
+      "writtenOn": "2026-12-14T16:04:54Z",
+      "side": 1,
+      "message": "The device-tree side is a deliberate follow-up: the filter is property-gated, and there is no LineageOS project for the trona tree (LineageOS/android_device_amazon_trona is not a project), so no device-tree hunk can be filed here - the property has to be set by whoever maintains the trona build. The crash evidence is old-build only (all tombstones stamped 24.0-20261112, kernel cip136); the newer build (CP2A.260605.016, cip137) has no crash so far.",
+      "revId": "cd59a664adca6fff3df778ef9d7815270a7f6825",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
