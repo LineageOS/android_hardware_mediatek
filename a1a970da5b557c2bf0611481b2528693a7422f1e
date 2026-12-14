@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ed9b24_c1f5eea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-14T11:33:25Z",
+      "side": 1,
+      "message": "Which device and kernel was this tested on? Did the slot actually switch?",
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18130628_e4ea967e",
+        "filename": "aidl/boot/ufs-ioctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-14T11:33:25Z",
+      "side": 1,
+      "message": "These already exist in ufs-bsg.h, please reuse them.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74937b4d_81d7d034",
+        "filename": "aidl/boot/ufs-ioctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-14T11:33:25Z",
+      "side": 1,
+      "message": "I\u0027d add comment on which kernel header this mirrors. 5.10 ufs-mediatek uses the same ioctl number with a different layout.",
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3060be08_c286004e",
+        "filename": "aidl/boot/ufs-ioctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 32620
+      },
+      "writtenOn": "2026-12-14T11:33:25Z",
+      "side": 1,
+      "message": "Use __u32, like ufs-bsg.cpp does.",
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
