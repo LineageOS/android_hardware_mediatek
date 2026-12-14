@@ -16,6 +16,23 @@
       "message": "Works fine on MT8168 (4.14, soc1_0, gen4m).",
       "revId": "ff0938e2f4a07cb29cde47d7637b19962d9e0edb",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e247146_b67de38c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 39005
+      },
+      "writtenOn": "2026-12-14T16:53:28Z",
+      "side": 1,
+      "message": "Data point for the lookup table from an Amazon trona (Fire HD 10 Plus 11th Gen, KFTRPWI) on lineage-24.0 (CP2A.260605.016): persist.vendor.connsys.chipid\u003d0x6771, persist.vendor.connsys.patch.version\u003d20220827c427023, ROM patch file /vendor/firmware/ROMv4_be_patch_1_1_hdr.bin, drivers bt_drv_connac1x.ko + wmt_drv.ko, HCI V_4_2 (0x08) / hci_revision 0x4270, manufacturer 70 (MediaTek). Worth confirming 0x6771 is covered for this board.",
+      "revId": "ff0938e2f4a07cb29cde47d7637b19962d9e0edb",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
