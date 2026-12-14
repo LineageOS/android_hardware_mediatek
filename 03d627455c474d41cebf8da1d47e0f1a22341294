@@ -16,6 +16,40 @@
       "message": "Tested on Xiaomi 11T (agate) running Linux 4.19.325 without /dev/ufs-bsg0.\nYes, the slot switched: \"bootctl set-active-boot-slot 1\" (and back to 0) updated \"bootctl get-active-boot-slot\" and switched \"/sys/devices/platform/11270000.ufshci/attributes/boot_lun_enabled\" between \"0x00000001\" and \"0x00000002\".\n\nAddressed all comments and ran clang-format in PS2.",
       "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a05a4a_45c8b4c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32222
+      },
+      "writtenOn": "2026-12-14T17:21:50Z",
+      "side": 1,
+      "message": "P.S: If the change is written with the help of LLM please add `Assisted-by: LLM` :)",
+      "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84886db6_5ed8fd2a",
+        "filename": "aidl/boot/ufs-ioctl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 32222
+      },
+      "writtenOn": "2026-12-14T17:21:50Z",
+      "side": 1,
+      "message": "Are we safe to assume that /dev/block/sdc will always be correct?",
+      "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }

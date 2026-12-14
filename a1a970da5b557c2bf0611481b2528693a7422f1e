@@ -58,6 +58,30 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09a3d6c_f760bc5e",
+        "filename": "aidl/boot/ufs-ioctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 32222
+      },
+      "writtenOn": "2026-12-14T17:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18130628_e4ea967e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74937b4d_81d7d034",
@@ -75,6 +99,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8c8b6b_a5a83179",
+        "filename": "aidl/boot/ufs-ioctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 32222
+      },
+      "writtenOn": "2026-12-14T17:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74937b4d_81d7d034",
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3060be08_c286004e",
@@ -88,6 +130,24 @@
       "writtenOn": "2026-12-14T11:33:25Z",
       "side": 1,
       "message": "Use __u32, like ufs-bsg.cpp does.",
+      "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86092b10_093faf3f",
+        "filename": "aidl/boot/ufs-ioctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 32222
+      },
+      "writtenOn": "2026-12-14T17:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3060be08_c286004e",
       "revId": "a1a970da5b557c2bf0611481b2528693a7422f1e",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
