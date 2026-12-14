@@ -50,6 +50,24 @@
       "message": "Are we safe to assume that /dev/block/sdc will always be correct?",
       "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0697d4b_d8bceb99",
+        "filename": "aidl/boot/ufs-ioctl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-14T17:41:34Z",
+      "side": 1,
+      "message": "I think so, it\u0027s the default value for legacy kernel on MTK HIDL bootctrl. The legacy support got removed when they migrated to AIDL on Android 14.",
+      "parentUuid": "84886db6_5ed8fd2a",
+      "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
