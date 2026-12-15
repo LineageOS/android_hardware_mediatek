@@ -51,6 +51,23 @@
       "parentUuid": "5e247146_b67de38c",
       "revId": "ff0938e2f4a07cb29cde47d7637b19962d9e0edb",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b62b20_bcc36790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34519
+      },
+      "writtenOn": "2026-12-15T03:20:27Z",
+      "side": 1,
+      "message": "Works fine with mt6789 (Q25)",
+      "revId": "ff0938e2f4a07cb29cde47d7637b19962d9e0edb",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
