@@ -68,6 +68,24 @@
       "parentUuid": "84886db6_5ed8fd2a",
       "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf20e9fa_6f6607eb",
+        "filename": "aidl/boot/ufs-ioctl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 32222
+      },
+      "writtenOn": "2026-12-15T13:43:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0697d4b_d8bceb99",
+      "revId": "03d627455c474d41cebf8da1d47e0f1a22341294",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
