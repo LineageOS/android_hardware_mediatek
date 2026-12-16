@@ -40,7 +40,7 @@ cc_binary {
         "libboot_control",
     ],
     header_libs: [
-        "device_kernel_headers"
+        "device_kernel_headers",
     ],
 
     vintf_fragment_modules: [
@@ -65,7 +65,7 @@ cc_binary {
         "libboot_control",
     ],
     header_libs: [
-        "device_kernel_headers"
+        "device_kernel_headers",
     ],
 }
 

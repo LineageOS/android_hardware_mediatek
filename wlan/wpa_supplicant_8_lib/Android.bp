@@ -6,7 +6,7 @@
 
 cc_library_static {
     name: "lib_driver_cmd_mtk",
-    defaults: [ "wpa_supplicant_cflags_defaults" ],
+    defaults: ["wpa_supplicant_cflags_defaults"],
     vendor: true,
 
     srcs: [
