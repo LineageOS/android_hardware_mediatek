@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d10e1b08_dfeedc55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 38407
+      },
+      "writtenOn": "2026-12-16T17:39:28Z",
+      "side": 1,
+      "message": "Legacy devices like lyriq doesn\u0027t need it. For them 60fps recording works without it.",
+      "parentUuid": "1ace17f6_851dda58",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3538dc_f3c0897f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
