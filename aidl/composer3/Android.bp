@@ -1,0 +1,135 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_config_module_type {
+    name: "mediatek_composer_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "mediatek_composer",
+    variables: ["hwc_version"],
+    properties: [
+        "cflags",
+        "shared_libs",
+        "vintf_fragment_modules",
+    ],
+}
+
+soong_config_string_variable {
+    name: "hwc_version",
+    values: [
+        "v3_2",
+        "v3_3",
+        "v3_4",
+    ],
+}
+
+mediatek_composer_cc_defaults {
+    name: "mediatek_composer_service_version_defaults",
+    soong_config_variables: {
+        hwc_version: {
+            v3_2: {
+                cflags: ["-DAIDL_VERSION_MINOR=2"],
+                shared_libs: [
+                    "android.hardware.graphics.composer3-V2-ndk",
+                ],
+                vintf_fragment_modules: ["android.hardware.graphics.composer3-V2-service.mediatek.vintf"],
+            },
+            v3_3: {
+                cflags: ["-DAIDL_VERSION_MINOR=3"],
+                shared_libs: [
+                    "android.hardware.graphics.composer3-V3-ndk",
+                ],
+                vintf_fragment_modules: ["android.hardware.graphics.composer3-V3-service.mediatek.vintf"],
+            },
+            v3_4: {
+                cflags: ["-DAIDL_VERSION_MINOR=4"],
+                shared_libs: [
+                    "android.hardware.drm.common-V1-ndk",
+                    "android.hardware.graphics.composer3-V4-ndk",
+                ],
+                vintf_fragment_modules: ["android.hardware.graphics.composer3-V4-service.mediatek.vintf"],
+            },
+            conditions_default: {
+                cflags: ["-DAIDL_VERSION_MINOR=1"],
+                shared_libs: [
+                    "android.hardware.graphics.composer3-V1-ndk",
+                ],
+                vintf_fragment_modules: ["android.hardware.graphics.composer3-V1-service.mediatek.vintf"],
+            },
+        },
+    },
+}
+
+cc_binary {
+    name: "android.hardware.graphics.composer3-service.mediatek",
+    defaults: ["mediatek_composer_service_version_defaults"],
+    init_rc: ["android.hardware.graphics.composer3-service.mediatek.rc"],
+    relative_install_path: "hw",
+    vendor: true,
+
+    srcs: [
+        "service.cpp",
+        "composer_shell.cpp",
+        "composer_client_shell.cpp",
+        "utils/conversion.cpp",
+        "adapter/composer_adapter.cpp",
+        "adapter/function_dispatcher.cpp",
+        "adapter/hwc_loader.cpp",
+        "adapter/resource_manager.cpp",
+    ],
+    cflags: [
+        "-DAIDL_VERSION_MAJOR=3",
+        "-DAIDL_VERSION_PATCH=0",
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+        "-Wformat",
+        "-Wthread-safety",
+        "-Wunused",
+        "-Wunreachable-code",
+        "-Wconversion",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder",
+        "libbinder_ndk",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    static_libs: [
+        "libaidlcommonsupport",
+    ],
+    local_include_dirs: [
+        "utils",
+        "adapter",
+        "include",
+    ],
+}
+
+vintf_fragment {
+    name: "android.hardware.graphics.composer3-V1-service.mediatek.vintf",
+    src: "android.hardware.graphics.composer3-V1-service.mediatek.xml",
+    vendor: true,
+}
+
+vintf_fragment {
+    name: "android.hardware.graphics.composer3-V2-service.mediatek.vintf",
+    src: "android.hardware.graphics.composer3-V2-service.mediatek.xml",
+    vendor: true,
+}
+
+vintf_fragment {
+    name: "android.hardware.graphics.composer3-V3-service.mediatek.vintf",
+    src: "android.hardware.graphics.composer3-V3-service.mediatek.xml",
+    vendor: true,
+}
+
+vintf_fragment {
+    name: "android.hardware.graphics.composer3-V4-service.mediatek.vintf",
+    src: "android.hardware.graphics.composer3-V4-service.mediatek.xml",
+    vendor: true,
+}
