@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ace17f6_851dda58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-16T17:29:24Z",
+      "side": 1,
+      "message": "All of them do, not some",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aabade2_2ec95490",
+        "filename": "libmtkcam_hfps_shim/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-16T17:29:24Z",
+      "side": 1,
+      "message": "Maybe use a more generic target name ? Could always hook up other mtkcam tag like EIS and ZSL later on",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e9c093_130e1dd8",
+        "filename": "libmtkcam_hfps_shim/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-16T17:29:24Z",
+      "side": 1,
+      "message": "Not needed, some still include 32bits camera blob",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
