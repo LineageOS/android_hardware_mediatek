@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3538dc_f3c0897f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-16T17:31:12Z",
+      "side": 1,
+      "message": "Also this should be moved into a libshims folder",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4aabade2_2ec95490",
         "filename": "libmtkcam_hfps_shim/Android.bp",
         "patchSetId": 2
