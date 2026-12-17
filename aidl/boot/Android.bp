@@ -40,9 +40,6 @@ cc_binary {
         "libbase",
         "libboot_control",
     ],
-    header_libs: [
-        "device_kernel_headers",
-    ],
 
     vintf_fragment_modules: [
         "android.hardware.boot-service.mediatek.xml",
@@ -64,9 +61,6 @@ cc_binary {
     ],
     static_libs: [
         "libboot_control",
-    ],
-    header_libs: [
-        "device_kernel_headers",
     ],
 }
 
