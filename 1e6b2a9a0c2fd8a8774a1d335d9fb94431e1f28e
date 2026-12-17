@@ -54,6 +54,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4733560c_a726f964",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 38407
+      },
+      "writtenOn": "2026-12-17T17:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abb0365_9fb19404",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f3538dc_f3c0897f",
@@ -67,6 +85,24 @@
       "writtenOn": "2026-12-16T17:31:12Z",
       "side": 1,
       "message": "Also this should be moved into a libshims folder",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfbf3d7_2c5787cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38407
+      },
+      "writtenOn": "2026-12-17T17:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3538dc_f3c0897f",
       "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
@@ -101,6 +137,24 @@
       "writtenOn": "2026-12-16T17:29:24Z",
       "side": 1,
       "message": "Not needed, some still include 32bits camera blob",
+      "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37076721_ec73528b",
+        "filename": "libmtkcam_hfps_shim/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 38407
+      },
+      "writtenOn": "2026-12-17T17:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e9c093_130e1dd8",
       "revId": "1e6b2a9a0c2fd8a8774a1d335d9fb94431e1f28e",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
