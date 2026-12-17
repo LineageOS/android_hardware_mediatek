@@ -1076,6 +1076,8 @@ int NanCommand::handleEvent(WifiEvent& event) {
         ALOGE("%s: Wrong NAN subcmd received %d", __FUNCTION__, mSubcmd);
     }
     mNanVendorEvent = NULL;
+    mVendorData = NULL;
+    mDataLen = 0;
     return NL_SKIP;
 }
 
