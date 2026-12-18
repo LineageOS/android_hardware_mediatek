@@ -16,6 +16,24 @@
       "message": "libmtkcam_metadata_shim might be a better name since this hooks MediaTek\u0027s camera metadata",
       "revId": "d4f6f7fca8fe7dbd6d3a28421791d4db03fc699c",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdedaff2_8ee408bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38407
+      },
+      "writtenOn": "2026-12-18T04:04:50Z",
+      "side": 1,
+      "message": "I kept it generic as Elias said. If he also agrees with the name libmtkcam_metadata_shim, I am happy to change it.",
+      "parentUuid": "fec3bf0a_333cc2fa",
+      "revId": "d4f6f7fca8fe7dbd6d3a28421791d4db03fc699c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
