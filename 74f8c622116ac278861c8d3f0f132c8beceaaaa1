@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c40919f_943d47ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24262
+      },
+      "writtenOn": "2026-12-20T18:29:38Z",
+      "side": 1,
+      "message": "As is, it will break timerfd driver which uses ifdef to detect MTK vs generic kernel header",
+      "revId": "74f8c622116ac278861c8d3f0f132c8beceaaaa1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
