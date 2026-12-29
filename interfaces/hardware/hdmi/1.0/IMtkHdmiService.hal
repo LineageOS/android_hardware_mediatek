@@ -1,0 +1,12 @@
+package vendor.mediatek.hardware.hdmi@1.0;
+
+interface IMtkHdmiService {
+    get_resolution_mask() generates (Result result, EDID_t edid);
+    enable_hdcp(bool enable) generates (Result result);
+    enable_hdmi(bool enable) generates (Result result);
+    set_video_resolution(int32_t resolution) generates (Result result);
+    enable_hdmi_hdr(bool enable) generates (Result result);
+    set_auto_mode(bool enable) generates (Result result);
+    set_color_format(int32_t colorFormat) generates (Result result);
+    set_color_depth(int32_t colorDepth) generates (Result result);
+};
