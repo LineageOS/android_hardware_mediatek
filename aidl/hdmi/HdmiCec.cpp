@@ -1,27 +1,20 @@
 /*
- * Copyright (C) 2022 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * SPDX-FileCopyrightText: 2022 The Android Open Source Project
+ * SPDX-FileCopyrightText: 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
  */
 
-#define LOG_TAG "android.hardware.tv.hdmi.cec"
-#include <android-base/logging.h>
-#include <fcntl.h>
-#include <utils/Log.h>
+#define LOG_TAG "android.hardware.tv.hdmi-service.mediatek"
 
-#include <hardware/hardware.h>
-#include <hardware/hdmi_cec.h>
 #include "HdmiCec.h"
+
+#include <android-base/logging.h>
+#include <android-base/properties.h>
+
+#include <algorithm>
+#include <utility>
+
+#include "hdmitx.h"
 
 using ndk::ScopedAStatus;
 
@@ -32,40 +25,78 @@ namespace hdmi {
 namespace cec {
 namespace implementation {
 
+namespace {
+
+bool hasPhysicalAddress(const CecMessage& message) {
+    if (message.body.size() < 3) {
+        return false;
+    }
+    switch (static_cast<CecMessageType>(message.body[0])) {
+        case CecMessageType::ACTIVE_SOURCE:
+        case CecMessageType::INACTIVE_SOURCE:
+        case CecMessageType::REPORT_PHYSICAL_ADDRESS:
+            return true;
+        default:
+            return false;
+    }
+}
+
+}  // namespace
+
+HdmiCec::HdmiCec(std::shared_ptr<HdmiTx> hdmiTx)
+    : mHdmiTx(std::move(hdmiTx)),
+      mCecVendorId(base::GetUintProperty<uint32_t>(kVendorIdProperty, kDefaultVendorId)),
+      mDeathRecipient(AIBinder_DeathRecipient_new(serviceDied)) {}
+
 void HdmiCec::serviceDied(void* cookie) {
-    ALOGE("HdmiCec died");
+    LOG(ERROR) << "CEC callback died";
     auto hdmiCec = static_cast<HdmiCec*>(cookie);
-    hdmiCec->closeCallback();
+    std::lock_guard<std::mutex> lock(hdmiCec->mLock);
+    hdmiCec->mCallback = nullptr;
 }
 
 ScopedAStatus HdmiCec::addLogicalAddress(CecLogicalAddress addr, Result* _aidl_return) {
-    // Have a list to maintain logical addresses
-    mLogicalAddresses.push_back(addr);
-    *_aidl_return = Result::SUCCESS;
+    if (addr < CecLogicalAddress::TV || addr >= CecLogicalAddress::UNREGISTERED) {
+        *_aidl_return = Result::FAILURE_INVALID_ARGS;
+        return ScopedAStatus::ok();
+    }
+
+    std::lock_guard<std::mutex> lock(mLock);
+    auto addresses = mLogicalAddresses;
+    const auto address = static_cast<uint8_t>(addr);
+    if (std::find(addresses.begin(), addresses.end(), address) == addresses.end()) {
+        addresses.push_back(address);
+    }
+
+    if (addresses.size() > HDMITX_CEC_MAX_LOGICAL_ADDRESSES) {
+        *_aidl_return = Result::FAILURE_BUSY;
+    } else if (!mHdmiTx->setLogicalAddresses(addresses)) {
+        *_aidl_return = Result::FAILURE_UNKNOWN;
+    } else {
+        mLogicalAddresses = std::move(addresses);
+        *_aidl_return = Result::SUCCESS;
+    }
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::clearLogicalAddress() {
-    // Remove logical address from the list
-    mLogicalAddresses = {};
+    std::lock_guard<std::mutex> lock(mLock);
+    mLogicalAddresses.clear();
+    mHdmiTx->setLogicalAddresses(mLogicalAddresses);
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::enableAudioReturnChannel(int32_t portId __unused, bool enable __unused) {
-    // Maintain ARC status
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::getCecVersion(int32_t* _aidl_return) {
-    // Maintain a cec version and return it
-    *_aidl_return = mCecVersion;
+    *_aidl_return = kCecVersion;
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::getPhysicalAddress(int32_t* _aidl_return) {
-    // Maintain a physical address and return it
-    // Default 0xFFFF, update on hotplug event
-    *_aidl_return = mPhysicalAddress;
+    *_aidl_return = mHdmiTx->getPhysicalAddress();
     return ScopedAStatus::ok();
 }
 
@@ -75,206 +106,65 @@ ScopedAStatus HdmiCec::getVendorId(int32_t* _aidl_return) {
 }
 
 ScopedAStatus HdmiCec::sendMessage(const CecMessage& message, SendMessageResult* _aidl_return) {
-    if (message.body.size() == 0) {
-        *_aidl_return = SendMessageResult::NACK;
-    } else {
-        sendMessageToFifo(message);
-        *_aidl_return = SendMessageResult::SUCCESS;
-    }
+    *_aidl_return = mHdmiTx->sendMessage(replaceInvalidPhysicalAddress(message));
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::setCallback(const std::shared_ptr<IHdmiCecCallback>& callback) {
-    closeCallback();
-
-    if (callback != nullptr) {
-        mCallback = callback;
-        mDeathRecipient =
-                ndk::ScopedAIBinder_DeathRecipient(AIBinder_DeathRecipient_new(serviceDied));
-        AIBinder_linkToDeath(callback->asBinder().get(), mDeathRecipient.get(), this /* cookie */);
-
-        mInputFile = open(CEC_MSG_IN_FIFO, O_RDWR | O_CLOEXEC);
-        mOutputFile = open(CEC_MSG_OUT_FIFO, O_RDWR | O_CLOEXEC);
-        pthread_create(&mThreadId, NULL, __threadLoop, this);
-        pthread_setname_np(mThreadId, "hdmi_cec_loop");
+    std::lock_guard<std::mutex> lock(mLock);
+    if (mCallback != nullptr) {
+        AIBinder_unlinkToDeath(mCallback->asBinder().get(), mDeathRecipient.get(), this);
+    }
+    mCallback = callback;
+    if (mCallback != nullptr) {
+        AIBinder_linkToDeath(mCallback->asBinder().get(), mDeathRecipient.get(), this);
     }
     return ScopedAStatus::ok();
 }
 
-ScopedAStatus HdmiCec::setLanguage(const std::string& language) {
-    if (language.size() != 3) {
-        ALOGE("[halimp_aidl] Wrong language code: expected 3 letters, but it was %zu",
-              language.size());
-        return ScopedAStatus::ok();
-    }
-    // TODO Validate if language is a valid language code
-    const char* languageStr = language.c_str();
-    int convertedLanguage = ((languageStr[0] & 0xFF) << 16) | ((languageStr[1] & 0xFF) << 8) |
-                            (languageStr[2] & 0xFF);
-    mOptionLanguage = convertedLanguage;
+ScopedAStatus HdmiCec::setLanguage(const std::string& language __unused) {
     return ScopedAStatus::ok();
 }
 
-ScopedAStatus HdmiCec::enableWakeupByOtp(bool value) {
-    mOptionWakeUp = value;
+ScopedAStatus HdmiCec::enableWakeupByOtp(bool value __unused) {
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::enableCec(bool value) {
-    mOptionEnableCec = value;
+    mHdmiTx->enableCec(value);
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus HdmiCec::enableSystemCecControl(bool value) {
-    mOptionSystemCecControl = value;
+    mHdmiTx->enableSystemCecControl(value);
     return ScopedAStatus::ok();
 }
 
-void* HdmiCec::__threadLoop(void* user) {
-    HdmiCec* const self = static_cast<HdmiCec*>(user);
-    self->threadLoop();
-    return 0;
+CecMessage HdmiCec::replaceInvalidPhysicalAddress(const CecMessage& message) {
+    std::lock_guard<std::mutex> lock(mLock);
+    const uint16_t physicalAddress = mHdmiTx->getPhysicalAddress();
+    if (physicalAddress != kInvalidPhysicalAddress) {
+        mPhysicalAddress = physicalAddress;
+    }
+
+    CecMessage validMessage = message;
+    if (hasPhysicalAddress(message) && message.body[1] == 0xff && message.body[2] == 0xff) {
+        validMessage.body[1] = mPhysicalAddress >> 8;
+        validMessage.body[2] = mPhysicalAddress & 0xff;
+    }
+    return validMessage;
 }
 
-int HdmiCec::readMessageFromFifo(unsigned char* buf, int msgCount) {
-    if (msgCount <= 0 || !buf) {
-        return 0;
+void HdmiCec::handleMessage() {
+    const auto message = mHdmiTx->receiveMessage();
+    if (!message || message->body.empty()) {
+        return;
     }
 
-    int ret = -1;
-    // Maybe blocked at driver
-    ret = read(mInputFile, buf, msgCount);
-    if (ret < 0) {
-        ALOGE("[halimp_aidl] read :%s failed, ret:%d\n", CEC_MSG_IN_FIFO, ret);
-        return -1;
-    }
-
-    return ret;
-}
-
-int HdmiCec::sendMessageToFifo(const CecMessage& message) {
-    unsigned char msgBuf[CEC_MESSAGE_BODY_MAX_LENGTH + 1] = {0};
-    int ret = -1;
-
-    msgBuf[0] = ((static_cast<uint8_t>(message.initiator) & 0xf) << 4) |
-                (static_cast<uint8_t>(message.destination) & 0xf);
-
-    size_t length = std::min(static_cast<size_t>(message.body.size()),
-                             static_cast<size_t>(CEC_MESSAGE_BODY_MAX_LENGTH));
-    for (size_t i = 0; i < length; ++i) {
-        msgBuf[i + 1] = static_cast<unsigned char>(message.body[i]);
-    }
-
-    // Open the output pipe for writing outgoing cec message
-    mOutputFile = open(CEC_MSG_OUT_FIFO, O_WRONLY | O_CLOEXEC);
-    if (mOutputFile < 0) {
-        ALOGE("[halimp_aidl] file open failed for writing");
-        return -1;
-    }
-
-    // Write message into the output pipe
-    ret = write(mOutputFile, msgBuf, length + 1);
-    close(mOutputFile);
-    if (ret < 0) {
-        ALOGE("[halimp_aidl] write :%s failed, ret:%d\n", CEC_MSG_OUT_FIFO, ret);
-        return -1;
-    }
-    return ret;
-}
-
-void HdmiCec::printCecMsgBuf(const char* msg_buf, int len) {
-    int i, size = 0;
-    const int bufSize = CEC_MESSAGE_BODY_MAX_LENGTH * 3;
-    // Use 2 characters for each byte in the message plus 1 space
-    char buf[bufSize] = {0};
-
-    // Messages longer than max length will be truncated.
-    for (i = 0; i < len && size < bufSize; i++) {
-        size += sprintf(buf + size, " %02x", msg_buf[i]);
-    }
-    ALOGD("[halimp_aidl] %s, msg:%.*s", __FUNCTION__, size, buf);
-}
-
-void HdmiCec::handleCecMessage(unsigned char* msgBuf, int msgSize) {
-    CecMessage message;
-    size_t length = std::min(static_cast<size_t>(msgSize - 1),
-                             static_cast<size_t>(CEC_MESSAGE_BODY_MAX_LENGTH));
-    message.body.resize(length);
-
-    for (size_t i = 0; i < length; ++i) {
-        message.body[i] = static_cast<uint8_t>(msgBuf[i + 1]);
-        ALOGD("[halimp_aidl] msg body %x", message.body[i]);
-    }
-
-    message.initiator = static_cast<CecLogicalAddress>((msgBuf[0] >> 4) & 0xf);
-    ALOGD("[halimp_aidl] msg init %hhd", message.initiator);
-    message.destination = static_cast<CecLogicalAddress>((msgBuf[0] >> 0) & 0xf);
-    ALOGD("[halimp_aidl] msg dest %hhd", message.destination);
-
+    std::lock_guard<std::mutex> lock(mLock);
     if (mCallback != nullptr) {
-        mCallback->onCecMessage(message);
+        mCallback->onCecMessage(*message);
     }
-}
-
-void HdmiCec::threadLoop() {
-    ALOGD("[halimp_aidl] threadLoop start.");
-    unsigned char msgBuf[CEC_MESSAGE_BODY_MAX_LENGTH];
-    int r = -1;
-
-    // Open the input pipe
-    while (mCecThreadRun && mInputFile < 0) {
-        usleep(1000 * 1000);
-        mInputFile = open(CEC_MSG_IN_FIFO, O_RDONLY | O_CLOEXEC);
-    }
-    ALOGD("[halimp_aidl] file open ok, fd = %d.", mInputFile);
-
-    while (mCecThreadRun) {
-        if (!mOptionSystemCecControl) {
-            usleep(1000 * 1000);
-            continue;
-        }
-
-        memset(msgBuf, 0, sizeof(msgBuf));
-        // Try to get a message from dev.
-        // echo -n -e '\x04\x83' >> /dev/cec
-        r = readMessageFromFifo(msgBuf, CEC_MESSAGE_BODY_MAX_LENGTH);
-        if (r <= 1) {
-            // Ignore received ping messages
-            continue;
-        }
-
-        printCecMsgBuf((const char*)msgBuf, r);
-
-        if (((msgBuf[0] >> 4) & 0xf) == 0xf) {
-            // The message is a hotplug event, handled by HDMI HAL.
-            continue;
-        }
-
-        handleCecMessage(msgBuf, r);
-    }
-
-    ALOGD("[halimp_aidl] thread end.");
-}
-
-HdmiCec::HdmiCec() {
-    ALOGD("[halimp_aidl] Opening a virtual CEC HAL for testing and virtual machine.");
-    mCallback = nullptr;
-    mDeathRecipient = ndk::ScopedAIBinder_DeathRecipient(nullptr);
-}
-
-void HdmiCec::closeCallback() {
-    if (mCallback != nullptr) {
-        ALOGD("[halimp_aidl] HdmiCec close the current callback.");
-        mCallback = nullptr;
-        mDeathRecipient = ndk::ScopedAIBinder_DeathRecipient(nullptr);
-        mCecThreadRun = false;
-        pthread_join(mThreadId, NULL);
-    }
-}
-
-HdmiCec::~HdmiCec() {
-    ALOGD("[halimp_aidl] HdmiCec shutting down.");
-    closeCallback();
 }
 
 }  // namespace implementation

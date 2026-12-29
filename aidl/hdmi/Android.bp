@@ -17,6 +17,7 @@ cc_binary {
     srcs: [
         "HdmiCec.cpp",
         "HdmiConnection.cpp",
+        "HdmiTx.cpp",
         "service.cpp",
     ],
     shared_libs: [
@@ -24,9 +25,8 @@ cc_binary {
         "android.hardware.tv.hdmi.connection-V1-ndk",
         "libbase",
         "libbinder_ndk",
-        "libhardware",
+        "libcutils",
         "liblog",
-        "libutils",
     ],
 }
 
