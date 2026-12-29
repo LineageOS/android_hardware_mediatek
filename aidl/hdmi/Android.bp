@@ -1,0 +1,37 @@
+//
+// SPDX-FileCopyrightText: 2022 The Android Open Source Project
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "android.hardware.tv.hdmi-service.mediatek",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.tv.hdmi-service.mediatek.rc"],
+    vintf_fragment_modules: ["android.hardware.tv.hdmi-service.mediatek.xml"],
+    vendor: true,
+    cflags: [
+        "-Wall",
+        "-Wextra",
+    ],
+    srcs: [
+        "HdmiCec.cpp",
+        "HdmiConnection.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.tv.hdmi.cec-V1-ndk",
+        "android.hardware.tv.hdmi.connection-V1-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libhardware",
+        "liblog",
+        "libutils",
+    ],
+}
+
+vintf_fragment {
+    name: "android.hardware.tv.hdmi-service.mediatek.xml",
+    src: "android.hardware.tv.hdmi-service.mediatek.xml",
+    vendor: true,
+}

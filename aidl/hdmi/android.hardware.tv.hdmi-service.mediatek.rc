@@ -1,0 +1,6 @@
+service vendor.hdmi-mediatek /vendor/bin/hw/android.hardware.tv.hdmi-service.mediatek
+    interface aidl android.hardware.tv.hdmi.cec.IHdmiCec/default
+    interface aidl android.hardware.tv.hdmi.connection.IHdmiConnection/default
+    class hal
+    user system
+    group system
