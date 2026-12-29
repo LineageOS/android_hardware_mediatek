@@ -1,0 +1,13 @@
+package vendor.mediatek.hardware.hdmi@1.0;
+
+enum Result : int32_t {
+    ERROR = -1,
+    OK = 0,
+};
+
+struct EDID_t {
+    uint32_t ntscResolutions;
+    uint32_t palResolutions;
+    uint32_t uhdResolutions;
+    uint32_t colorimetry;
+};
