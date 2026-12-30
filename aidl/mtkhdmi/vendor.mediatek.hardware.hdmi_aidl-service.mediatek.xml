@@ -1,0 +1,6 @@
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.hdmi_aidl</name>
+        <fqname>IMtkHdmiService_AIDL/default</fqname>
+    </hal>
+</manifest>

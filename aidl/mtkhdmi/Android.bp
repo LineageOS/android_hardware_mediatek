@@ -1,0 +1,38 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "vendor.mediatek.hardware.hdmi_aidl-service.mediatek",
+    relative_install_path: "hw",
+    init_rc: ["vendor.mediatek.hardware.hdmi_aidl-service.mediatek.rc"],
+    vintf_fragment_modules: ["vendor.mediatek.hardware.hdmi_aidl-service.mediatek.xml"],
+    vendor: true,
+    cflags: [
+        "-Wall",
+        "-Wextra",
+    ],
+    srcs: [
+        "HdcpKey.cpp",
+        "HdmiMode.cpp",
+        "MtkHdmiService.cpp",
+        "service.cpp",
+    ],
+    header_libs: [
+        "generated_kernel_headers",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "liblog",
+        "vendor.mediatek.hardware.hdmi_aidl-V1-ndk",
+    ],
+}
+
+vintf_fragment {
+    name: "vendor.mediatek.hardware.hdmi_aidl-service.mediatek.xml",
+    src: "vendor.mediatek.hardware.hdmi_aidl-service.mediatek.xml",
+    vendor: true,
+}
