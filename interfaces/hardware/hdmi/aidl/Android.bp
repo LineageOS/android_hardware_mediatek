@@ -1,0 +1,29 @@
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+aidl_interface {
+    name: "vendor.mediatek.hardware.hdmi_aidl",
+    system_ext_specific: true,
+    vendor_available: true,
+    srcs: ["vendor/mediatek/hardware/hdmi_aidl/*.aidl"],
+    stability: "vintf",
+    owner: "mediatek",
+
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            enabled: false,
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    frozen: true,
+}
