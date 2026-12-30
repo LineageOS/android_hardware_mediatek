@@ -1,0 +1,5 @@
+service vendor.hdmi_aidl /vendor/bin/hw/vendor.mediatek.hardware.hdmi_aidl-service.mediatek
+    interface aidl vendor.mediatek.hardware.hdmi_aidl.IMtkHdmiService_AIDL/default
+    class hal
+    user system
+    group system
