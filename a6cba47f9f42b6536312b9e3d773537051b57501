@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f77f12f_9d0a69a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2027-01-01T17:58:13Z",
+      "side": 1,
+      "message": "Maybe split HDMI support and HWC2 into different commits",
+      "revId": "a6cba47f9f42b6536312b9e3d773537051b57501",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
