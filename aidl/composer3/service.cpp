@@ -17,6 +17,11 @@
 #include <log/log.h>
 #include <sched.h>
 
+#ifdef HWC2_DEVICE
+#include <hidl/HidlTransportSupport.h>
+#include <hwbinder/ProcessState.h>
+#endif
+
 #define MAX_THREAD_NAME_LENGTH 15
 #define DEFAULT_SERVICE_NAME "composer-service"
 
@@ -52,6 +57,15 @@ int main(int argc, char** argv) {
     if (sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param) != 0) {
         ALOGE("Couldn't set SCHED_FIFO: %d", errno);
     }
+
+#ifdef HWC2_DEVICE
+    android::ProcessState::initWithDriver("/dev/vndbinder");
+    android::ProcessState::self()->setThreadPoolMaxThreadCount(4);
+    android::ProcessState::self()->startThreadPool();
+
+    android::hardware::configureRpcThreadpool(4, false);
+    android::hardware::ProcessState::self()->startThreadPool();
+#endif
 
     ABinderProcess_setThreadPoolMaxThreadCount(4);
     ABinderProcess_startThreadPool();
