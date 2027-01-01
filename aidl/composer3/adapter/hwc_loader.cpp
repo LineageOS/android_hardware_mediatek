@@ -8,6 +8,9 @@
 
 #include "hwc_loader.h"
 #include "hwc_module_def.h"
+#ifdef HWC2_DEVICE
+#include "hwc2_device.h"
+#endif
 
 #include <log/log.h>
 
@@ -65,7 +68,15 @@ int32_t HwcLoader::openHwcDevice() {
         hw_device_t* device;
         res = m_hw_module->methods->open(m_hw_module, HWC_HARDWARE_COMPOSER, &device);
         if (!res) {
+#ifdef HWC2_DEVICE
+            m_hwc_device = Hwc2Device::create(device);
+            if (m_hwc_device == nullptr) {
+                device->close(device);
+                return -ENOMEM;
+            }
+#else
             m_hwc_device = reinterpret_cast<hwc_device_t*>(device);
+#endif
         }
     }
     return res;

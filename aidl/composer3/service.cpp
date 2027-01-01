@@ -53,6 +53,12 @@ int main(int argc, char** argv) {
         ALOGE("Couldn't set SCHED_FIFO: %d", errno);
     }
 
+#ifdef HWC2_DEVICE
+    android::ProcessState::initWithDriver("/dev/vndbinder");
+    android::ProcessState::self()->setThreadPoolMaxThreadCount(4);
+    android::ProcessState::self()->startThreadPool();
+#endif
+
     ABinderProcess_setThreadPoolMaxThreadCount(4);
     ABinderProcess_startThreadPool();
     if (argc > 0) {

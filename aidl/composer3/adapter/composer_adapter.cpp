@@ -474,7 +474,7 @@ void ComposerAdapter::cleanDisplayClientTargetResource(int64_t display_id) {
                                                           false, out_handle, acquire_fence,
                                                           dataspace, damage);
             if (res) {
-                ALOGW("failed to clean client target[%" PRIu64 "] for display %" PRIu64 ": %d", i,
+                ALOGW("failed to clean client target[%zu] for display %" PRIu64 ": %d", i,
                       display_id, res);
             }
         }
@@ -496,7 +496,7 @@ void ComposerAdapter::cleanDisplayOutputBufferResource(int64_t display_id) {
             res = m_loader->m_dispatcher->setOutputBuffer(display_id, static_cast<int32_t>(i),
                                                           false, out_handle, release_fence);
             if (res) {
-                ALOGW("failed to clean output buffer[%" PRIu64 "] for display %" PRIu64 ": %d", i,
+                ALOGW("failed to clean output buffer[%zu] for display %" PRIu64 ": %d", i,
                       display_id, res);
             }
         }
@@ -776,7 +776,7 @@ int32_t ComposerAdapter::presentDisplayAndWriteCommand(ComposerServiceWriter& wr
 
     int32_t res = presentDisplayImpl(display_id, &present_fence, &layers, &release_fences);
     if (!res) {
-        if (CC_LIKELY(m_reliable_present_fence)) {
+        if (CC_LIKELY(m_reliable_present_fence) && present_fence.get() >= 0) {
             writer.setPresentFence(display_id, std::move(present_fence));
         }
         writer.setReleaseFences(display_id, layers, std::move(release_fences));

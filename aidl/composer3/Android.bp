@@ -7,10 +7,12 @@ soong_config_module_type {
     name: "mediatek_composer_cc_defaults",
     module_type: "cc_defaults",
     config_namespace: "mediatek_composer",
+    bool_variables: ["hdmi_primary_display"],
     variables: ["hwc_version"],
     properties: [
         "cflags",
         "shared_libs",
+        "srcs",
         "vintf_fragment_modules",
     ],
 }
@@ -18,6 +20,7 @@ soong_config_module_type {
 soong_config_string_variable {
     name: "hwc_version",
     values: [
+        "v2",
         "v3_2",
         "v3_3",
         "v3_4",
@@ -27,7 +30,23 @@ soong_config_string_variable {
 mediatek_composer_cc_defaults {
     name: "mediatek_composer_service_version_defaults",
     soong_config_variables: {
+        hdmi_primary_display: {
+            cflags: ["-DHWC2_HDMI_PRIMARY_DISPLAY"],
+        },
         hwc_version: {
+            v2: {
+                srcs: ["adapter/hwc2_device.cpp"],
+                cflags: [
+                    "-DAIDL_VERSION_MINOR=1",
+                    "-DHWC2_DEVICE",
+                ],
+                shared_libs: [
+                    "android.hardware.graphics.composer3-V1-ndk",
+                    "android.hardware.graphics.composer@2.1",
+                    "android.hardware.graphics.composer@2.1-resources",
+                ],
+                vintf_fragment_modules: ["android.hardware.graphics.composer3-V1-service.mediatek.vintf"],
+            },
             v3_2: {
                 cflags: ["-DAIDL_VERSION_MINOR=2"],
                 shared_libs: [
