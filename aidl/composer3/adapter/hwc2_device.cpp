@@ -108,10 +108,21 @@ void Hwc2Device::onDisplayConnected(hwc3_display_t display) {
     }
     m_resources->addPhysicalDisplay(display);
 
+    std::vector<int32_t> ids;
+    getDisplayConfigs(this, display, &ids);
+    std::vector<hwc2_config_t> configs(ids.begin(), ids.end());
+    hwc2_config_t active = 0;
+    const int32_t res = getActiveConfig(this, display, &active);
+
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         if (!m_primary_display) {
             m_primary_display = display;
+        }
+        DisplayState& state = m_displays[display];
+        if (state.configs != configs && !configs.empty()) {
+            state.preferred_config = res ? configs.front() : active;
+            state.configs = std::move(configs);
         }
     }
     updateVsyncPeriod(display);
@@ -146,6 +157,9 @@ void Hwc2Device::getCapabilities(hwc_device_t* device, uint32_t* count, int32_t*
     std::erase_if(out, [](int32_t capability) {
         return capability <= HWC2_CAPABILITY_INVALID || capability > HWC2_CAPABILITY_SKIP_VALIDATE;
     });
+#ifdef HWC2_HDMI_PRIMARY_DISPLAY
+    out.push_back(toInt(composer3::Capability::BOOT_DISPLAY_CONFIG));
+#endif
     if (capabilities != nullptr) {
         std::copy_n(out.begin(), std::min<size_t>(*count, out.size()), capabilities);
     }
@@ -158,6 +172,7 @@ hwc_function_pointer_t Hwc2Device::getFunction(hwc_device_t* /*device*/, int32_t
     case HWC3_FUNCTION_##name: \
         return toPointer<HWC3_PFN_##name>(function)
         HOOK(ACCEPT_DISPLAY_CHANGES, acceptDisplayChanges);
+        HOOK(CLEAR_BOOT_DISPLAY_CONFIG, clearBootDisplayConfig);
         HOOK(CREATE_LAYER_WITH_CACHE_SIZE, createLayer);
         HOOK(CREATE_VIRTUAL_DISPLAY_WITH_CACHE_SIZE, createVirtualDisplay);
         HOOK(DESTROY_LAYER, destroyLayer);
@@ -189,6 +204,7 @@ hwc_function_pointer_t Hwc2Device::getFunction(hwc_device_t* /*device*/, int32_t
         HOOK(GET_LAYER_GENERIC_METADATA_KEY, unsupportedMetadataKey);
         HOOK(GET_MAX_VIRTUAL_DISPLAY_COUNT, getMaxVirtualDisplayCount);
         HOOK(GET_PER_FRAME_METADATA_KEYS, getPerFrameMetadataKeys);
+        HOOK(GET_PREFERRED_BOOT_DISPLAY_CONFIG, getPreferredBootDisplayConfig);
         HOOK(GET_RELEASE_FENCES, getReleaseFences);
         HOOK(GET_RENDER_INTENTS, getRenderIntents);
         HOOK(GET_SUPPORTED_CONTENT_TYPES, unsupported);
@@ -197,6 +213,7 @@ hwc_function_pointer_t Hwc2Device::getFunction(hwc_device_t* /*device*/, int32_t
         HOOK(SET_ACTIVE_CONFIG, setActiveConfig);
         HOOK(SET_ACTIVE_CONFIG_WITH_CONSTRAINTS, setActiveConfigWithConstraints);
         HOOK(SET_AUTO_LOW_LATENCY_MODE, unsupported);
+        HOOK(SET_BOOT_DISPLAY_CONFIG, setBootDisplayConfig);
         HOOK(SET_CLIENT_TARGET_CACHE_SIZE, setClientTargetCacheSize);
         HOOK(SET_CLIENT_TARGET_WITH_SLOT, setClientTarget);
         HOOK(SET_COLOR_MODE, setColorMode);
@@ -459,6 +476,12 @@ int32_t Hwc2Device::getDisplayAttribute(hwc_device_t* device, hwc3_display_t dis
     *value = -1;
     const int32_t res = self->call<HWC2_PFN_GET_DISPLAY_ATTRIBUTE>(
             HWC2_FUNCTION_GET_DISPLAY_ATTRIBUTE, display, config, toInt(attribute), value);
+#ifdef HWC2_HDMI_PRIMARY_DISPLAY
+    if (attribute == composer3::DisplayAttribute::CONFIG_GROUP && (res || *value == -1)) {
+        *value = toInt(config);
+        return 0;
+    }
+#endif
     return res;
 }
 
@@ -727,6 +750,38 @@ int32_t Hwc2Device::setActiveConfigWithConstraints(
     timeline->refreshRequired = true;
     timeline->refreshTimeNanos = now;
     return config == active ? 0 : setActiveConfig(device, display, config);
+}
+
+int32_t Hwc2Device::setBootDisplayConfig(hwc_device_t* device, hwc3_display_t display,
+                                         hwc3_config_t config) {
+    auto* self = from(device);
+    std::lock_guard<std::mutex> lock(self->m_mutex);
+    const auto state = self->m_displays.find(display);
+    if (state == self->m_displays.end()) {
+        return IComposerClient::EX_BAD_DISPLAY;
+    }
+    const auto& configs = state->second.configs;
+    return std::find(configs.begin(), configs.end(), config) != configs.end()
+                   ? 0
+                   : IComposerClient::EX_BAD_CONFIG;
+}
+
+int32_t Hwc2Device::clearBootDisplayConfig(hwc_device_t* device, hwc3_display_t display) {
+    auto* self = from(device);
+    std::lock_guard<std::mutex> lock(self->m_mutex);
+    return self->m_displays.count(display) ? 0 : IComposerClient::EX_BAD_DISPLAY;
+}
+
+int32_t Hwc2Device::getPreferredBootDisplayConfig(hwc_device_t* device, hwc3_display_t display,
+                                                  hwc3_config_t* config) {
+    auto* self = from(device);
+    std::lock_guard<std::mutex> lock(self->m_mutex);
+    const auto state = self->m_displays.find(display);
+    if (state == self->m_displays.end()) {
+        return IComposerClient::EX_BAD_DISPLAY;
+    }
+    *config = state->second.preferred_config;
+    return 0;
 }
 
 int32_t Hwc2Device::setClientTarget(hwc_device_t* device, hwc3_display_t display, int32_t slot,

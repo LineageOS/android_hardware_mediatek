@@ -24,6 +24,8 @@ class Hwc2Device : public hwc_device_t {
 
   private:
     struct DisplayState {
+        std::vector<hwc2_config_t> configs;
+        hwc2_config_t preferred_config = 0;
         hwc3_vsync_period_t vsync_period = 0;
     };
 
@@ -68,6 +70,7 @@ class Hwc2Device : public hwc_device_t {
 
     // Display
     static int32_t acceptDisplayChanges(hwc_device_t* device, hwc3_display_t display);
+    static int32_t clearBootDisplayConfig(hwc_device_t* device, hwc3_display_t display);
     static int32_t createLayer(hwc_device_t* device, hwc3_display_t display,
                                int32_t buffer_cache_size, hwc3_layer_t* layer);
     static int32_t destroyLayer(hwc_device_t* device, hwc3_display_t display, hwc3_layer_t layer);
@@ -112,6 +115,8 @@ class Hwc2Device : public hwc_device_t {
                                       composer3::HdrCapabilities* capabilities);
     static int32_t getPerFrameMetadataKeys(hwc_device_t* device, hwc3_display_t display,
                                            std::vector<composer3::PerFrameMetadataKey>* keys);
+    static int32_t getPreferredBootDisplayConfig(hwc_device_t* device, hwc3_display_t display,
+                                                 hwc3_config_t* config);
     static int32_t getReleaseFences(hwc_device_t* device, hwc3_display_t display,
                                     std::vector<int64_t>* layers,
                                     std::vector<ndk::ScopedFileDescriptor>* fences);
@@ -125,6 +130,8 @@ class Hwc2Device : public hwc_device_t {
             hwc_device_t* device, hwc3_display_t display, hwc3_config_t config,
             const composer3::VsyncPeriodChangeConstraints* constraints,
             composer3::VsyncPeriodChangeTimeline* timeline);
+    static int32_t setBootDisplayConfig(hwc_device_t* device, hwc3_display_t display,
+                                        hwc3_config_t config);
     static int32_t setClientTarget(hwc_device_t* device, hwc3_display_t display, int32_t slot,
                                    bool use_cache, buffer_handle_t target, int32_t acquire_fence,
                                    common::Dataspace dataspace,
