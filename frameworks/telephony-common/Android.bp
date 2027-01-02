@@ -16,5 +16,6 @@ java_library {
 
     libs: [
         "telephony-common",
+        "telephony_flags_core_java_lib",
     ],
 }
